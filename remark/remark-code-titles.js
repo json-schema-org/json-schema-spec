@@ -10,7 +10,7 @@ const remarkNumberHeadings = () => (tree) => {
   visit(tree, "code", (codeNode, index, parent) => {
     // Support title without a language
     if (codeNode.lang && codeNode.lang[0] === "\"") {
-      codeNode.meta = `${codeNode.lang} ${codeNode.meta}`;
+      codeNode.meta = codeNode.meta ? `${codeNode.lang} ${codeNode.meta}` : codeNode.lang;
       codeNode.lang = null;
     }
 
