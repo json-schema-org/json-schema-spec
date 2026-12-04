@@ -1,0 +1,194 @@
+{
+  "$schema": "../test-suite.schema.json",
+
+  "description": "Tests for applicator and unevaluated keywords",
+  "tests": [
+    {
+      "description": "Valid allOf, anyOf, and oneOf schema arrays",
+      "schema": {
+        "allOf": [{ "type": "string" }, true],
+        "anyOf": [{ "minLength": 1 }],
+        "oneOf": [false, { "maxLength": 10 }]
+      },
+      "valid": true
+    },
+    {
+      "description": "Empty allOf array is invalid",
+      "schema": {
+        "allOf": []
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-array anyOf is invalid",
+      "schema": {
+        "anyOf": { "type": "string" }
+      },
+      "valid": false
+    },
+    {
+      "description": "Invalid element inside oneOf array",
+      "schema": {
+        "oneOf": [42]
+      },
+      "valid": false
+    },
+    {
+      "description": "Valid not subschema",
+      "schema": {
+        "not": false
+      },
+      "valid": true
+    },
+    {
+      "description": "Invalid not subschema",
+      "schema": {
+        "not": 123
+      },
+      "valid": false
+    },
+    {
+      "description": "Valid if, then, and else subschemas",
+      "schema": {
+        "if": { "type": "string" },
+        "then": { "minLength": 1 },
+        "else": false
+      },
+      "valid": true
+    },
+    {
+      "description": "Invalid then subschema",
+      "schema": {
+        "then": "not a schema"
+      },
+      "valid": false
+    },
+    {
+      "description": "Valid prefixItems and items",
+      "schema": {
+        "prefixItems": [{ "type": "string" }, false],
+        "items": { "type": "number" }
+      },
+      "valid": true
+    },
+    {
+      "description": "Empty prefixItems array is invalid",
+      "schema": {
+        "prefixItems": []
+      },
+      "valid": false
+    },
+    {
+      "description": "Invalid items subschema",
+      "schema": {
+        "items": 123
+      },
+      "valid": false
+    },
+    {
+      "description": "Valid contains, minContains, and maxContains",
+      "schema": {
+        "contains": { "type": "integer" },
+        "minContains": 0,
+        "maxContains": 5
+      },
+      "valid": true
+    },
+    {
+      "description": "Negative minContains is invalid",
+      "schema": {
+        "minContains": -1
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-integer maxContains is invalid",
+      "schema": {
+        "maxContains": 1.5
+      },
+      "valid": false
+    },
+    {
+      "description": "Invalid contains subschema",
+      "schema": {
+        "contains": []
+      },
+      "valid": false
+    },
+    {
+      "description": "Valid object applicator keywords",
+      "schema": {
+        "properties": { "a": { "type": "string" } },
+        "patternProperties": { "^foo": { "type": "number" } },
+        "additionalProperties": false,
+        "dependentSchemas": { "a": true },
+        "propertyNames": { "minLength": 1 }
+      },
+      "valid": true
+    },
+    {
+      "description": "Non-object properties value is invalid",
+      "schema": {
+        "properties": []
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-schema value inside properties is invalid",
+      "schema": {
+        "properties": { "a": "string" }
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-object patternProperties value is invalid",
+      "schema": {
+        "patternProperties": []
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-schema value inside patternProperties is invalid",
+      "schema": {
+        "patternProperties": { "^foo": 123 }
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-schema value inside dependentSchemas is invalid",
+      "schema": {
+        "dependentSchemas": { "a": 42 }
+      },
+      "valid": false
+    },
+    {
+      "description": "Invalid propertyNames subschema",
+      "schema": {
+        "propertyNames": "string"
+      },
+      "valid": false
+    },
+    {
+      "description": "Valid unevaluatedItems and unevaluatedProperties",
+      "schema": {
+        "unevaluatedItems": false,
+        "unevaluatedProperties": { "type": "string" }
+      },
+      "valid": true
+    },
+    {
+      "description": "Invalid unevaluatedItems subschema",
+      "schema": {
+        "unevaluatedItems": "false"
+      },
+      "valid": false
+    },
+    {
+      "description": "Invalid unevaluatedProperties subschema",
+      "schema": {
+        "unevaluatedProperties": 0
+      },
+      "valid": false
+    }
+  ]
+}

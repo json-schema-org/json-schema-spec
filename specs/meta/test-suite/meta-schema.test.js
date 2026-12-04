@@ -23,3 +23,11 @@ for (const entry of await fs.readdir(`${import.meta.dirname}/tests`, { withFileT
     }
   });
 }
+
+describe("meta-schema self-validation", () => {
+  test("meta.schema.json validates against itself", async () => {
+    const metaSchemaJson = await fs.readFile(path.resolve(import.meta.dirname, "../meta.schema.json"), "utf8");
+    const metaSchema = JSON.parse(metaSchemaJson);
+    await expect(metaSchema).to.matchJsonSchema("specs/meta/meta.schema.json");
+  });
+});

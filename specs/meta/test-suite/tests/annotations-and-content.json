@@ -1,0 +1,106 @@
+{
+  "$schema": "../test-suite.schema.json",
+
+  "description": "Tests for format, content, and metadata annotation keywords",
+  "tests": [
+    {
+      "description": "Valid format string",
+      "schema": {
+        "format": "email"
+      },
+      "valid": true
+    },
+    {
+      "description": "Non-string format is invalid",
+      "schema": {
+        "format": 123
+      },
+      "valid": false
+    },
+    {
+      "description": "Valid contentEncoding, contentMediaType, and contentSchema",
+      "schema": {
+        "contentEncoding": "base64",
+        "contentMediaType": "application/json",
+        "contentSchema": { "type": "object" }
+      },
+      "valid": true
+    },
+    {
+      "description": "Non-string contentEncoding is invalid",
+      "schema": {
+        "contentEncoding": true
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-string contentMediaType is invalid",
+      "schema": {
+        "contentMediaType": []
+      },
+      "valid": false
+    },
+    {
+      "description": "Invalid contentSchema subschema",
+      "schema": {
+        "contentSchema": "not a schema"
+      },
+      "valid": false
+    },
+    {
+      "description": "Valid metadata annotation keywords",
+      "schema": {
+        "title": "Example Title",
+        "description": "Example Description",
+        "default": null,
+        "deprecated": true,
+        "readOnly": false,
+        "writeOnly": true,
+        "examples": [1, "two", null]
+      },
+      "valid": true
+    },
+    {
+      "description": "Non-string title is invalid",
+      "schema": {
+        "title": 123
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-string description is invalid",
+      "schema": {
+        "description": false
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-boolean deprecated is invalid",
+      "schema": {
+        "deprecated": "true"
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-boolean readOnly is invalid",
+      "schema": {
+        "readOnly": 1
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-boolean writeOnly is invalid",
+      "schema": {
+        "writeOnly": null
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-array examples is invalid",
+      "schema": {
+        "examples": { "a": 1 }
+      },
+      "valid": false
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "$schema": "../test-suite.schema.json",
+
+  "description": "Tests for root schema types, comments, and unknown keywords",
+  "tests": [
+    {
+      "description": "Empty object schema",
+      "schema": {},
+      "valid": true
+    },
+    {
+      "description": "Boolean schema true",
+      "schema": true,
+      "valid": true
+    },
+    {
+      "description": "Boolean schema false",
+      "schema": false,
+      "valid": true
+    },
+    {
+      "description": "Null is not a valid schema",
+      "schema": null,
+      "valid": false
+    },
+    {
+      "description": "Number is not a valid schema",
+      "schema": 42,
+      "valid": false
+    },
+    {
+      "description": "String is not a valid schema",
+      "schema": "string",
+      "valid": false
+    },
+    {
+      "description": "Array is not a valid schema",
+      "schema": [],
+      "valid": false
+    },
+    {
+      "description": "Implicit x- annotation keyword",
+      "schema": {
+        "x-custom": "value",
+        "x-nested": { "enabled": true }
+      },
+      "valid": true
+    },
+    {
+      "description": "Unknown non-$ keyword is rejected",
+      "schema": {
+        "unknownKeyword": true
+      },
+      "valid": false
+    },
+    {
+      "description": "Unknown $-prefixed keyword is rejected",
+      "schema": {
+        "$unknown": true
+      },
+      "valid": false
+    },
+    {
+      "description": "Empty property name is rejected",
+      "schema": {
+        "": true
+      },
+      "valid": false
+    },
+    {
+      "description": "$comment with string value",
+      "schema": {
+        "$comment": "Author note"
+      },
+      "valid": true
+    },
+    {
+      "description": "$comment with non-string value is rejected",
+      "schema": {
+        "$comment": 123
+      },
+      "valid": false
+    },
+    {
+      "description": "Proposed propertyDependencies keyword is permitted",
+      "schema": {
+        "propertyDependencies": {}
+      },
+      "valid": true
+    },
+    {
+      "description": "Non-object $defs is invalid",
+      "schema": {
+        "$defs": []
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-string $anchor is invalid",
+      "schema": {
+        "$anchor": 123
+      },
+      "valid": false
+    },
+    {
+      "description": "Anchor starting with a digit is invalid",
+      "schema": {
+        "$anchor": "1invalid"
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-string $ref is invalid",
+      "schema": {
+        "$ref": 123
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-string $schema is invalid",
+      "schema": {
+        "$schema": 123
+      },
+      "valid": false
+    }
+  ]
+}
