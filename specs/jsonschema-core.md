@@ -2375,9 +2375,8 @@ present in each.
 
 If we apply the "strict-tree" schema to the instance, we will follow the `$ref`
 to the "tree" schema, examine its "children" subschema, and find the
-`$dynamicRef` to "node" in its `items` subschema. That reference resolves to
-the `$dynamicAnchor` with value "node" in `https://example.com/tree`. Therefore
-we must examine the dynamic scope before following the reference.
+`$dynamicRef` to "node" in its `items` subschema. Because `$dynamicRef` is
+dynamically scoped, we must examine the dynamic scope to resolve the reference.
 
 At this point, the evaluation path is
 `/$ref/properties/children/items/$dynamicRef`, with a dynamic scope containing
@@ -2392,10 +2391,8 @@ defines a matching `$dynamicAnchor`.
 
 In this case, the outermost resource "strict-tree" has a "node" identifier
 defined by `$dynamicAnchor`. The subschema that defines that anchor is the
-resolution target of the `$dynamicRef`. Therefore instead of resolving the
-`$dynamicRef` to the `"$dynamicAnchor": "node"` in `https://example.com/tree`,
-we resolve it to the `"$dynamicAnchor": "node"` in
- `https://example.com/strict-tree`.
+resolution target of the `$dynamicRef`. Therefore, the `$dynamicRef` resolves
+to the `"$dynamicAnchor": "node"` in `https://example.com/strict-tree`.
 
 This example shows both `$dynamicAnchor`s in the same place in each schema,
 specifically the resource root schema. Since dynamically scoped identifiers are
@@ -2461,12 +2458,10 @@ reference, which must be recognizable as a reference.
 - Clarify that detecting duplicate IRIs for different schemas SHOULD raise an
   error
 - Consolidate and clarify the syntax and rationale for plain-name fragments
-- "$id" MUST be an absolute IRI, without any fragment, even an empty one
+- "$id" MUST be an IRI reference without any fragment, even an empty one
 - Note that an empty string "$id" results in duplicate IRIs for different
   schemas
 - Define empty schemas as empty (no longer allowing unrecognized keywords)
-- Clarify that if unknown properties are not treated as annotations, they MUST
-  be ignored
 - Remove outdated pre-annotation-collection section on annotation-applicator
   interaction
 - Clarify that regular expressions are not anchored
@@ -2475,16 +2470,6 @@ reference, which must be recognizable as a reference.
 - Reference ECMA-262, 17th edition or later for regular expressions
 - Specify valid implementation-defined options for handling schemas without
   "$schema"
-- Clarify that vocabularies omitted from "$vocabulary" MUST NOT be available for
-  use
-- Clarify that standard keywords are only available as vocabulary keywords,
-  subject to "$vocabulary" control
-- Clarify the nature and purpose of optional (set to false in "$vocabulary")
-  vocabularies
-- Clarify that optional simple-annotation-only vocabularies can be supported
-  without custom code
-- Fix typo that "$vocabulary" can only be in a document root; it is legal in
-  resource roots
 - Remove bookending requirement for `$dynamicRef`
 - Clarify that "prefixItems" does not constrain the length of an array
 - Move "minContains" and "maxContains" to the applicator vocabulary from
@@ -2493,13 +2478,9 @@ reference, which must be recognizable as a reference.
 - "contains" assertion result now depends on "minContains" and "maxContains"
 - Affirm that no keyword can un-fail an adjacent keyword ("minContains"
   previously violated this)
-- Add new "list" and "hierarchical" output formats in place of "basic",
-  "detailed", and "verbose"
 - Rename "absoluteKeywordLocation" and "keywordLocation" to "schemaLocation" and
   "evaluationPath"
-- Output units in new format group by "schemaLocation", "instanceLocation", and
-  "evaluationPath"
-- Add "droppedAnnotations" to output formats
+- Add "Dropped Annotations" to output formatting
 
 ### draft-bhutton-json-schema-01
 - Improve and clarify the `type`, `contains`, `unevaluatedProperties`, and
