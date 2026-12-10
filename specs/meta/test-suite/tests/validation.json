@@ -1,0 +1,235 @@
+{
+  "$schema": "../test-suite.schema.json",
+
+  "description": "Tests for structural validation keywords",
+  "tests": [
+    {
+      "description": "Single valid simple type",
+      "schema": {
+        "type": "string"
+      },
+      "valid": true
+    },
+    {
+      "description": "Array of unique valid simple types",
+      "schema": {
+        "type": ["string", "integer", "null"]
+      },
+      "valid": true
+    },
+    {
+      "description": "Unknown simple type is invalid",
+      "schema": {
+        "type": "float"
+      },
+      "valid": false
+    },
+    {
+      "description": "Empty type array is invalid",
+      "schema": {
+        "type": []
+      },
+      "valid": false
+    },
+    {
+      "description": "Duplicate entries in type array are invalid",
+      "schema": {
+        "type": ["string", "string"]
+      },
+      "valid": false
+    },
+    {
+      "description": "Unknown entry in type array is invalid",
+      "schema": {
+        "type": ["string", "invalid"]
+      },
+      "valid": false
+    },
+    {
+      "description": "Valid enum and const keywords",
+      "schema": {
+        "enum": [1, "a", null, true],
+        "const": null
+      },
+      "valid": true
+    },
+    {
+      "description": "Non-array enum is invalid",
+      "schema": {
+        "enum": "a"
+      },
+      "valid": false
+    },
+    {
+      "description": "Valid numeric validation keywords",
+      "schema": {
+        "multipleOf": 0.5,
+        "minimum": -10,
+        "exclusiveMinimum": -11,
+        "maximum": 100,
+        "exclusiveMaximum": 101
+      },
+      "valid": true
+    },
+    {
+      "description": "Zero multipleOf is invalid",
+      "schema": {
+        "multipleOf": 0
+      },
+      "valid": false
+    },
+    {
+      "description": "Negative multipleOf is invalid",
+      "schema": {
+        "multipleOf": -2
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-numeric multipleOf is invalid",
+      "schema": {
+        "multipleOf": "2"
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-numeric maximum is invalid",
+      "schema": {
+        "maximum": "10"
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-numeric exclusiveMaximum is invalid",
+      "schema": {
+        "exclusiveMaximum": "10"
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-numeric minimum is invalid",
+      "schema": {
+        "minimum": "0"
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-numeric exclusiveMinimum is invalid",
+      "schema": {
+        "exclusiveMinimum": "0"
+      },
+      "valid": false
+    },
+    {
+      "description": "Valid string validation keywords",
+      "schema": {
+        "minLength": 0,
+        "maxLength": 10,
+        "pattern": "^[a-z]+$"
+      },
+      "valid": true
+    },
+    {
+      "description": "Negative minLength is invalid",
+      "schema": {
+        "minLength": -1
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-integer maxLength is invalid",
+      "schema": {
+        "maxLength": 2.5
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-string pattern is invalid",
+      "schema": {
+        "pattern": 123
+      },
+      "valid": false
+    },
+    {
+      "description": "Valid array validation keywords",
+      "schema": {
+        "minItems": 0,
+        "maxItems": 5,
+        "uniqueItems": true
+      },
+      "valid": true
+    },
+    {
+      "description": "Negative minItems is invalid",
+      "schema": {
+        "minItems": -1
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-boolean uniqueItems is invalid",
+      "schema": {
+        "uniqueItems": "true"
+      },
+      "valid": false
+    },
+    {
+      "description": "Valid object validation keywords",
+      "schema": {
+        "minProperties": 0,
+        "maxProperties": 3,
+        "required": ["a", "b"],
+        "dependentRequired": {
+          "a": ["b"]
+        }
+      },
+      "valid": true
+    },
+    {
+      "description": "Negative maxProperties is invalid",
+      "schema": {
+        "maxProperties": -1
+      },
+      "valid": false
+    },
+    {
+      "description": "Duplicate entries in required are invalid",
+      "schema": {
+        "required": ["a", "a"]
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-string entry in required is invalid",
+      "schema": {
+        "required": [1]
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-array dependentRequired property value is invalid",
+      "schema": {
+        "dependentRequired": {
+          "a": "b"
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "Non-object dependentRequired value is invalid",
+      "schema": {
+        "dependentRequired": []
+      },
+      "valid": false
+    },
+    {
+      "description": "Duplicate entries in dependentRequired array are invalid",
+      "schema": {
+        "dependentRequired": {
+          "a": ["b", "b"]
+        }
+      },
+      "valid": false
+    }
+  ]
+}
