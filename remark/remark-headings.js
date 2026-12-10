@@ -86,10 +86,13 @@ const remarkNumberHeadings = (options) => (tree, file) => {
     }
   });
 
-  // Make heading a link
+  // Make heading a link. Footnote references are links too and links can't be
+  // nested, so they go after the heading's link.
   visit(tree, "heading", (headingNode) => {
     if (headingNode.data?.id) {
-      headingNode.children = [link(`#${headingNode.data.id}`, "", headingNode.children)];
+      const footnotes = headingNode.children.filter((node) => node.type === "footnoteReference");
+      const content = headingNode.children.filter((node) => node.type !== "footnoteReference");
+      headingNode.children = [link(`#${headingNode.data.id}`, "", content), ...footnotes];
     }
   });
 };
