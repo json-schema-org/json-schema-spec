@@ -666,8 +666,6 @@ allow flexible usage. Collecting the schema location facilitates such usage.
 For example, consider this schema, which uses annotations and assertions from
 the [Validation specification](./jsonschema-validation.md):
 
-Note that some lines are wrapped for clarity.
-
 ```jsonschema
 {
   "title": "Feature list",
@@ -686,9 +684,7 @@ Note that some lines are wrapped for clarity.
       "title": "Feature B",
       "properties": {
         "enabled": {
-          "description": "If set to null, Feature B
-                          inherits the enabled
-                          value from Feature A",
+          "description": "If set to null, Feature B inherits the enabled value from Feature A",
           "$ref": "#/$defs/enabledToggle"
         }
       }
@@ -697,9 +693,7 @@ Note that some lines are wrapped for clarity.
   "$defs": {
     "enabledToggle": {
       "title": "Enabled",
-      "description": "Whether the feature is enabled (true),
-                      disabled (false), or under
-                      automatic control (null)",
+      "description": "Whether the feature is enabled (true), disabled (false), or under automatic control (null)",
       "type": ["boolean", "null"],
       "default": null
     }
