@@ -39,10 +39,8 @@ const remarkNumberHeadings = (options) => (tree, file) => {
     if (headingText.startsWith(options.appendixToken)) {
       findAndReplace(headingNode, [options.appendixToken]);
 
-      const currentIndex = typeof sectionNumbers[headingNode.depth] === "string"
-        ? sectionNumbers[headingNode.depth]
-        : "@";
-      sectionNumbers[headingNode.depth] = String.fromCharCode(currentIndex.charCodeAt(0) + 1);
+      sectionNumbers[headingNode.depth] = nextAppendixLabel(
+      sectionNumbers[headingNode.depth]);
       sectionNumbers = sectionNumbers.slice(0, headingNode.depth + 1);
 
       const sectionNumber = sectionNumbers.slice(options.startDepth, headingNode.depth + 1).join(".");
