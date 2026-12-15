@@ -11,6 +11,26 @@ const defaultOptions = {
   appendixPrefix: "Appendix"
 };
 
+const nextAppendixLabel = (label) => {
+  if (typeof label !== "string") {
+    return "A";
+  }
+
+  const chars = label.split("");
+  let i = chars.length - 1;
+  while (i >= 0 && chars[i] === "Z") {
+    chars[i] = "A";
+    i--;
+  }
+
+  if (i < 0) {
+    return "A" + chars.join("");
+  }
+
+  chars[i] = String.fromCharCode(chars[i].charCodeAt(0) + 1);
+  return chars.join("");
+};
+
 const remarkNumberHeadings = (options) => (tree, file) => {
   options = { ...defaultOptions, ...options };
   options.skip = new RegExp(`^(${options.skip.join("|")})$`, "u");
@@ -39,8 +59,7 @@ const remarkNumberHeadings = (options) => (tree, file) => {
     if (headingText.startsWith(options.appendixToken)) {
       findAndReplace(headingNode, [options.appendixToken]);
 
-      sectionNumbers[headingNode.depth] = nextAppendixLabel(
-      sectionNumbers[headingNode.depth]);
+      sectionNumbers[headingNode.depth] = nextAppendixLabel(sectionNumbers[headingNode.depth]);
       sectionNumbers = sectionNumbers.slice(0, headingNode.depth + 1);
 
       const sectionNumber = sectionNumbers.slice(options.startDepth, headingNode.depth + 1).join(".");
