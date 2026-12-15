@@ -195,8 +195,8 @@ The passing instance will produce the following annotations:
   by following the path ``
   will produce `["foo", "bar"]`.
 - The keyword `title`
-  evaluated at `/properties/foo`
-  by following the path `/properties/foo`
+  evaluated at `/properties/foo/allOf/1`
+  by following the path `/properties/foo/allOf/1`
   will produce `"foo-title"`.
 - The keyword `properties`
   evaluated at `/properties/foo/allOf/1`
@@ -225,7 +225,7 @@ The passing instance will produce the following annotations:
 
 ### Flag
 
-In the simplest case, merely the boolean result for the `valid` valid property
+In the simplest case, merely the boolean result for the `valid` property
 needs to be fulfilled. For this format, all other information is explicitly
 omitted.
 
@@ -374,6 +374,10 @@ The location properties of the root output unit MAY be omitted.
   "evaluationPath": "",
   "schemaLocation": "https://json-schema.org/schemas/example#",
   "instanceLocation": "",
+  "droppedAnnotations": {
+    "properties": [ "foo", "bar" ],
+    "title": "root"
+  },
   "details": [
     {
       "valid": false,
@@ -397,7 +401,8 @@ The location properties of the root output unit MAY be omitted.
           "instanceLocation": "/foo",
           "droppedAnnotations": {
             "properties": [ "foo-prop" ],
-            "title": "foo-title"
+            "title": "foo-title",
+            "additionalProperties": [ "other-prop" ]
           },
           "details": [
             {
