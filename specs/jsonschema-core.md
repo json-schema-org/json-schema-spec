@@ -202,7 +202,7 @@ schema keywords. Broadly speaking, keywords fall into one of five categories:
 - *applicators*: apply one or more subschemas to a particular location in the
   instance, and combine or modify their results
 - *reserved locations*: do not directly affect results, but reserve a place for
-  a specific purpose to ensure interoperability
+  reusable schemas to ensure interoperability
 
 Keywords may fall into multiple categories, although applicators SHOULD only
 produce assertion results based on their subschemas' results. They should not
@@ -686,11 +686,11 @@ assertions.
 
 ### Reserved Locations
 
-A fourth category of keywords simply reserve a location to hold reusable
-components or data of interest to schema authors that is not suitable for
-reuse. These keywords do not affect validation or annotation results. Their
-purpose is to ensure that locations are available for certain purposes and will
-not be redefined by extension keywords.
+A fifth category of keywords reserves a location to hold reusable schemas
+(such as [`$defs`](#defs)). These keywords do not directly affect validation or
+annotation results. Their purpose is to mark locations where implementations can
+locate embedded schema resources and fragment targets, and to ensure those
+locations are not redefined by extension keywords.
 
 While these keywords do not directly affect results, as explained in
 {{non-schemas}} unrecognized extension keywords that reserve locations for
@@ -1079,8 +1079,9 @@ the positive integer constraint is a subschema in `$defs`:
 
 ### Comments With `$comment`
 
-This keyword reserves a location for comments from schema authors to readers or
-maintainers of the schema.
+This keyword attaches comments from schema authors to readers or maintainers of
+the schema. Unlike schema-location-reserving keywords such as [`$defs`](#defs),
+`$comment` has unique non-evaluation behavior and does not hold subschemas.
 
 The value of this keyword MUST be a string.
 
