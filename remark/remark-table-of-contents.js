@@ -45,6 +45,10 @@ const remarkTableOfContents = (options) => (tree, file) => {
       return;
     }
 
+    if (options.skip.test(headingText)) {
+      return;
+    }
+
     while (headingNode.depth > currentDepth) {
       const newList = list("unordered");
       listStack.push(newList);
@@ -57,10 +61,6 @@ const remarkTableOfContents = (options) => (tree, file) => {
       listStack.pop();
       currentList = listStack[listStack.length - 1];
       currentDepth--;
-    }
-
-    if (options.skip.test(headingText)) {
-      return;
     }
 
     currentList.children.push(listItem(headingNode.children));
