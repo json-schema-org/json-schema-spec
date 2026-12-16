@@ -86,12 +86,45 @@ const remarkNumberHeadings = (options) => (tree, file) => {
     }
   });
 
-  // Make heading a link
+  // Make heading a link without nesting interactive elements (links/footnotes)
   visit(tree, "heading", (headingNode) => {
     if (headingNode.data?.id) {
-      headingNode.children = [link(`#${headingNode.data.id}`, "", headingNode.children)];
+      headingNode.children = wrapHeadingLink(headingNode.data.id, headingNode.children);
     }
   });
+};
+
+const INTERACTIVE_TYPES = new Set(["link", "linkReference", "footnoteReference"]);
+
+const hasInteractiveChild = (node) => {
+  if (INTERACTIVE_TYPES.has(node.type)) {
+    return true;
+  }
+  return Array.isArray(node.children) && node.children.some(hasInteractiveChild);
+};
+
+const wrapHeadingLink = (id, children) => {
+  const result = [];
+  let buffer = [];
+
+  const flush = () => {
+    if (buffer.length > 0) {
+      result.push(link(`#${id}`, "", buffer));
+      buffer = [];
+    }
+  };
+
+  for (const child of children) {
+    if (hasInteractiveChild(child)) {
+      flush();
+      result.push(child);
+    } else {
+      buffer.push(child);
+    }
+  }
+  flush();
+
+  return result;
 };
 
 export default remarkNumberHeadings;
