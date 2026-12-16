@@ -190,22 +190,10 @@ The passing instance will produce the following annotations:
   evaluated at ``
   by following the path ``
   will produce `"root"`.
-- The keyword `properties`
-  evaluated at ``
-  by following the path ``
-  will produce `["foo", "bar"]`.
 - The keyword `title`
   evaluated at `/properties/foo`
   by following the path `/properties/foo`
   will produce `"foo-title"`.
-- The keyword `properties`
-  evaluated at `/properties/foo/allOf/1`
-  by following the path `/properties/foo/allOf/1`
-  will produce `["foo-prop"]`.
-- The keyword `additionalProperties`
-  evaluated at `/properties/foo/allOf/1`
-  by following the path `/properties/foo/allOf/1`
-  will produce `["unspecified-prop"]`.
 - The keyword `title`
   evaluated at `/properties/foo/allOf/1/properties/foo-prop`
   by following the path `/properties/foo/allOf/1/properties/foo-prop`
@@ -214,10 +202,6 @@ The passing instance will produce the following annotations:
   evaluated at `/$defs/bar`
   by following the path `/properties/bar/$ref`
   will produce `"bar-title"`.
-- The keyword `properties`
-  evaluated at `/$defs/bar`
-  by following the path `/properties/bar/$ref`
-  will produce `["bar-prop"]`.
 - The keyword `title`
   evaluated at `/$defs/bar/properties/bar-prop`
   by following the path `/properties/bar/$ref/properties/bar-prop`
@@ -301,11 +285,7 @@ completeness.
       "schemaLocation": "https://json-schema.org/schemas/example#",
       "instanceLocation": "",
       "annotations": {
-        "title": "root",
-        "properties": [
-          "foo",
-          "bar"
-        ]
+        "title": "root"
       }
     },
     {
@@ -314,13 +294,7 @@ completeness.
       "schemaLocation": "https://json-schema.org/schemas/example#/properties/foo/allOf/1",
       "instanceLocation": "/foo",
       "annotations": {
-        "title": "foo-title",
-        "properties": [
-          "foo-prop"
-        ],
-        "additionalProperties": [
-          "unspecified-prop"
-        ]
+        "title": "foo-title"
       }
     },
     {
@@ -329,10 +303,7 @@ completeness.
       "schemaLocation": "https://json-schema.org/schemas/example#/$defs/bar",
       "instanceLocation": "/bar",
       "annotations": {
-        "title": "bar-title",
-        "properties": [
-          "bar-prop"
-        ]
+        "title": "bar-title"
       }
     },
     {
@@ -396,7 +367,6 @@ The location properties of the root output unit MAY be omitted.
           "schemaLocation": "https://json-schema.org/schemas/example#/properties/foo/allOf/1",
           "instanceLocation": "/foo",
           "droppedAnnotations": {
-            "properties": [ "foo-prop" ],
             "title": "foo-title"
           },
           "details": [
@@ -434,7 +404,6 @@ The location properties of the root output unit MAY be omitted.
           "schemaLocation": "https://json-schema.org/schemas/example#/$defs/bar",
           "instanceLocation": "/bar",
           "droppedAnnotations": {
-            "properties": [ "bar-prop" ],
             "title": "bar-title"
           },
           "details": [
@@ -465,11 +434,7 @@ The location properties of the root output unit MAY be omitted.
   "schemaLocation": "https://json-schema.org/schemas/example#",
   "instanceLocation": "",
   "annotations": {
-    "title": "root",
-    "properties": [
-      "foo",
-      "bar"
-    ]
+    "title": "root"
   },
   "details": [
     {
@@ -490,13 +455,7 @@ The location properties of the root output unit MAY be omitted.
           "schemaLocation": "https://json-schema.org/schemas/example#/properties/foo/allOf/1",
           "instanceLocation": "/foo",
           "annotations": {
-            "title": "foo-title",
-            "properties": [
-              "foo-prop"
-            ],
-            "additionalProperties": [
-              "unspecified-prop"
-            ]
+            "title": "foo-title"
           },
           "details": [
             {
@@ -530,10 +489,7 @@ The location properties of the root output unit MAY be omitted.
           "schemaLocation": "https://json-schema.org/schemas/example#/$defs/bar",
           "instanceLocation": "/bar",
           "annotations": {
-            "title": "bar-title",
-            "properties": [
-              "bar-prop"
-            ]
+            "title": "bar-title"
           },
           "details": [
             {
@@ -586,17 +542,6 @@ annotations which are configured.
 
 For an "ignore" list, an implementation MUST NOT include in the output those
 annotations which are configured.
-
-#### Annotations Required for Evaluation
-
-Some implementations may be annotation-driven. That is, the evaluation of some
-keywords depends on the annotation results of other keywords. For example, which
-properties are seen by `additionalProperties` can be determined by looking at
-the annotation results of `properties` and `patternProperties`.
-
-For these implementations, the annotation results of these dependent keywords
-must still be collected for proper evaluation. However, these annotations MUST
-NOT be included in the output unless they are configured accordingly.
 
 ### Output Unit Pruning
 
