@@ -1,0 +1,396 @@
+{
+  "$schema": "../test-suite.schema.json",
+  "description": "Tests for recursive meta-schema validation",
+  "tests": [
+    {
+      "description": "$defs rejects an invalid nested type",
+      "schema": {
+        "$defs": {
+          "foo": {
+            "type": "invalid"
+          }
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "properties rejects an invalid nested type",
+      "schema": {
+        "properties": {
+          "foo": {
+            "type": "invalid"
+          }
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "patternProperties rejects an invalid nested type",
+      "schema": {
+        "patternProperties": {
+          "foo": {
+            "type": "invalid"
+          }
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "dependentSchemas rejects an invalid nested type",
+      "schema": {
+        "dependentSchemas": {
+          "foo": {
+            "type": "invalid"
+          }
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "allOf rejects an invalid nested type",
+      "schema": {
+        "allOf": [
+          true,
+          {
+            "type": "invalid"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "description": "allOf accepts boolean and object schemas",
+      "schema": {
+        "allOf": [
+          false,
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "description": "allOf rejects an empty array",
+      "schema": {
+        "allOf": []
+      },
+      "valid": false
+    },
+    {
+      "description": "anyOf rejects an invalid nested type",
+      "schema": {
+        "anyOf": [
+          true,
+          {
+            "type": "invalid"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "description": "anyOf accepts boolean and object schemas",
+      "schema": {
+        "anyOf": [
+          false,
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "description": "anyOf rejects an empty array",
+      "schema": {
+        "anyOf": []
+      },
+      "valid": false
+    },
+    {
+      "description": "oneOf rejects an invalid nested type",
+      "schema": {
+        "oneOf": [
+          true,
+          {
+            "type": "invalid"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "description": "oneOf accepts boolean and object schemas",
+      "schema": {
+        "oneOf": [
+          false,
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "description": "oneOf rejects an empty array",
+      "schema": {
+        "oneOf": []
+      },
+      "valid": false
+    },
+    {
+      "description": "prefixItems rejects an invalid nested type",
+      "schema": {
+        "prefixItems": [
+          true,
+          {
+            "type": "invalid"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "description": "prefixItems accepts boolean and object schemas",
+      "schema": {
+        "prefixItems": [
+          false,
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "description": "prefixItems rejects an empty array",
+      "schema": {
+        "prefixItems": []
+      },
+      "valid": false
+    },
+    {
+      "description": "items rejects an invalid nested type",
+      "schema": {
+        "items": {
+          "type": "invalid"
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "contains rejects an invalid nested type",
+      "schema": {
+        "contains": {
+          "type": "invalid"
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "additionalProperties rejects an invalid nested type",
+      "schema": {
+        "additionalProperties": {
+          "type": "invalid"
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "propertyNames rejects an invalid nested type",
+      "schema": {
+        "propertyNames": {
+          "type": "invalid"
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "if rejects an invalid nested type",
+      "schema": {
+        "if": {
+          "type": "invalid"
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "then rejects an invalid nested type",
+      "schema": {
+        "then": {
+          "type": "invalid"
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "else rejects an invalid nested type",
+      "schema": {
+        "else": {
+          "type": "invalid"
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "not rejects an invalid nested type",
+      "schema": {
+        "not": {
+          "type": "invalid"
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "unevaluatedItems rejects an invalid nested type",
+      "schema": {
+        "unevaluatedItems": {
+          "type": "invalid"
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "unevaluatedProperties rejects an invalid nested type",
+      "schema": {
+        "unevaluatedProperties": {
+          "type": "invalid"
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "contentSchema rejects an invalid nested type",
+      "schema": {
+        "contentSchema": {
+          "type": "invalid"
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "Schema maps accept boolean and object schemas",
+      "schema": {
+        "$defs": {
+          "foo": false,
+          "bar": {
+            "type": "string"
+          }
+        },
+        "properties": {
+          "foo": true
+        },
+        "patternProperties": {
+          "^x": false
+        },
+        "dependentSchemas": {
+          "foo": {}
+        }
+      },
+      "valid": true
+    },
+    {
+      "description": "Single schema keywords accept boolean schemas",
+      "schema": {
+        "items": false,
+        "contains": true,
+        "additionalProperties": false,
+        "propertyNames": true,
+        "if": true,
+        "then": false,
+        "else": true,
+        "not": false,
+        "unevaluatedItems": true,
+        "unevaluatedProperties": false,
+        "contentSchema": true
+      },
+      "valid": true
+    },
+    {
+      "description": "Invalid keyword deep within mixed applicators",
+      "schema": {
+        "properties": {
+          "foo": {
+            "items": {
+              "allOf": [
+                {
+                  "required": [
+                    "a",
+                    "a"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "Unknown keyword rejected inside nested schema",
+      "schema": {
+        "properties": {
+          "foo": {
+            "items": {
+              "unrecognizedKeyword": true
+            }
+          }
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "Implicit annotation accepted inside nested schema",
+      "schema": {
+        "properties": {
+          "foo": {
+            "items": {
+              "x-note": {
+                "type": "invalid",
+                "unrecognizedKeyword": true
+              }
+            }
+          }
+        }
+      },
+      "valid": true
+    },
+    {
+      "description": "Schema-like data in const, default and examples is not recursively validated",
+      "schema": {
+        "const": {
+          "type": "invalid"
+        },
+        "default": {
+          "unrecognizedKeyword": true
+        },
+        "examples": [
+          {
+            "type": "invalid"
+          }
+        ]
+      },
+      "valid": true
+    },
+    {
+      "description": "Property names in properties map are not treated as schema keywords",
+      "schema": {
+        "properties": {
+          "unrecognizedKeyword": {
+            "type": "string"
+          },
+          "$custom": true
+        }
+      },
+      "valid": true
+    },
+    {
+      "description": "Invalid primitive used as nested schema",
+      "schema": {
+        "items": 42
+      },
+      "valid": false
+    }
+  ]
+}
