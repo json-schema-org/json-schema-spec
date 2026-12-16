@@ -63,7 +63,8 @@ const remarkTableOfContents = (options) => (tree, file) => {
       currentDepth--;
     }
 
-    currentList.children.push(listItem(headingNode.children));
+    const tocChildren = stripFootnoteReferences(headingNode.children);
+    currentList.children.push(listItem(tocChildren));
   });
 
   if (insertTableOfContents) {
@@ -72,5 +73,15 @@ const remarkTableOfContents = (options) => (tree, file) => {
     file.message(`Table of Contents not added. Add a heading with the text "${options.heading}" or set the 'heading' option to use a different heading.`);
   }
 };
+
+const stripFootnoteReferences = (nodes) => nodes.flatMap((node) => {
+  if (node.type === "footnoteReference") {
+    return [];
+  }
+  if (Array.isArray(node.children)) {
+    return [{ ...node, children: stripFootnoteReferences(node.children) }];
+  }
+  return [node];
+});
 
 export default remarkTableOfContents;
