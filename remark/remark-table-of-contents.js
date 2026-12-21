@@ -63,7 +63,10 @@ const remarkTableOfContents = (options) => (tree, file) => {
       currentDepth--;
     }
 
-    currentList.children.push(listItem(headingNode.children));
+    // Repeating a footnote reference here would number it before the footnotes in
+    // the document.
+    const content = headingNode.children.filter((node) => node.type !== "footnoteReference");
+    currentList.children.push(listItem(content));
   });
 
   if (insertTableOfContents) {
