@@ -192,11 +192,14 @@ empty.
 > separately throughout this process. It will be up to the implementation to
 > validate these keywords in accordance with their support.
 
-Tests for the proposal are added to the JSON Schema Test Suite.
-
-```diff
-@@ TODO: Identify a location within the test suite for proposals. @@
-```
+Tests for the proposal are added to the
+[JSON Schema Test Suite](https://github.com/json-schema-org/JSON-Schema-Test-Suite)
+under the
+[`validation/tests/proposals/`](https://github.com/json-schema-org/JSON-Schema-Test-Suite/blob/main/validation/tests/proposals/README.md)
+directory, inside a subfolder named after the proposal (for keyword proposals,
+the keyword name). Test files inside that subfolder contain the additions to the
+validation test suite for the proposal and use `"compatibility": "9999"` for
+unreleased behavior.
 
 Once an initial draft of the proposal has been completed and published, the
 feature moves into Experimentation.
