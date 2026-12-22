@@ -1,0 +1,32 @@
+{
+  "$schema": "../test-suite.schema.json",
+
+  "description": "Tests for the dependentSchemas keyword",
+  "tests": [
+    {
+      "description": "Rejects an invalid nested type",
+      "schema": {
+        "$schema": "https://json-schema.org/v1",
+        "dependentSchemas": {
+          "foo": {
+            "type": "invalid"
+          }
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "Boolean and object subschemas",
+      "schema": {
+        "$schema": "https://json-schema.org/v1",
+        "dependentSchemas": {
+          "foo": false,
+          "bar": {
+            "type": "string"
+          }
+        }
+      },
+      "valid": true
+    }
+  ]
+}

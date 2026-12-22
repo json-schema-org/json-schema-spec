@@ -1,0 +1,33 @@
+{
+  "$schema": "../test-suite.schema.json",
+
+  "description": "Tests for the items keyword",
+  "tests": [
+    {
+      "description": "Rejects an invalid nested type",
+      "schema": {
+        "$schema": "https://json-schema.org/v1",
+        "items": {
+          "type": "invalid"
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "Boolean schema",
+      "schema": {
+        "$schema": "https://json-schema.org/v1",
+        "items": false
+      },
+      "valid": true
+    },
+    {
+      "description": "Not a schema",
+      "schema": {
+        "$schema": "https://json-schema.org/v1",
+        "items": 42
+      },
+      "valid": false
+    }
+  ]
+}
