@@ -1,0 +1,91 @@
+{
+  "$schema": "../test-suite.schema.json",
+
+  "description": "Tests for the properties keyword",
+  "tests": [
+    {
+      "description": "Rejects an invalid nested type",
+      "schema": {
+        "$schema": "https://json-schema.org/v1",
+        "properties": {
+          "foo": {
+            "type": "invalid"
+          }
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "Boolean and object subschemas",
+      "schema": {
+        "$schema": "https://json-schema.org/v1",
+        "properties": {
+          "foo": false,
+          "bar": {
+            "type": "string"
+          }
+        }
+      },
+      "valid": true
+    },
+    {
+      "description": "Invalid schema at multiple nesting levels",
+      "schema": {
+        "$schema": "https://json-schema.org/v1",
+        "properties": {
+          "foo": {
+            "properties": {
+              "bar": {
+                "required": [
+                  "a",
+                  "a"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "Unknown keyword in a subschema",
+      "schema": {
+        "$schema": "https://json-schema.org/v1",
+        "properties": {
+          "foo": {
+            "unrecognizedKeyword": true
+          }
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "Implicit annotation in a subschema",
+      "schema": {
+        "$schema": "https://json-schema.org/v1",
+        "properties": {
+          "foo": {
+            "x-note": {
+              "type": "invalid",
+              "unrecognizedKeyword": true
+            }
+          }
+        }
+      },
+      "valid": true
+    },
+    {
+      "description": "Property names need not be schema keywords",
+      "schema": {
+        "$schema": "https://json-schema.org/v1",
+        "properties": {
+          "unrecognizedKeyword": {
+            "type": "string"
+          },
+          "$custom": true
+        }
+      },
+      "valid": true
+    }
+  ]
+}
