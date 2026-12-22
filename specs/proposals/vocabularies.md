@@ -82,7 +82,7 @@ booleans as values. This keyword only has meaning within a meta-schema. A
 meta-schema which includes a vocabulary's URI in its `$vocabulary` keyword is
 said to "include" that vocabulary.
 
-```jsonschema
+```jsonc
 {
   "$schema": "https://example.org/draft/next/schema",
   "$id": "https://example.org/schema",
@@ -90,7 +90,7 @@ said to "include" that vocabulary.
     "https://example.org/vocab/vocab1": true,
     "https://example.org/vocab/vocab2": true,
     "https://example.org/vocab/vocab3": false
-  },
+  }
   // ...
 }
 ```
@@ -132,7 +132,7 @@ schemas.) To facilitate this extra validation, when a vocabulary schema is
 provided, any meta-schema which includes the vocabulary should also contain a
 reference (via `$ref`) to the vocabulary schema's `$id` value.
 
-```jsonschema
+```jsonc
 {
   "$schema": "https://example.org/draft/next/schema",
   "$id": "https://example.org/schema",
@@ -180,7 +180,7 @@ same.
     {"$ref": "meta/meta-data"},
     {"$ref": "meta/format-annotation"},
     {"$ref": "meta/content"}
-  ],
+  ]
 }
 ```
 

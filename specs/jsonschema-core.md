@@ -2396,9 +2396,7 @@ Consider this schema, which uses annotations and assertions from the
       "title": "Feature B",
       "properties": {
         "enabled": {
-          "description": "If set to null, Feature B
-                          inherits the enabled
-                          value from Feature A",
+          "description": "If set to null, Feature B inherits the enabled value from Feature A",
           "$ref": "#/$defs/enabledToggle"
         }
       }
@@ -2407,9 +2405,7 @@ Consider this schema, which uses annotations and assertions from the
   "$defs": {
     "enabledToggle": {
       "title": "Enabled",
-      "description": "Whether the feature is enabled (true),
-                      disabled (false), or under
-                      automatic control (null)",
+      "description": "Whether the feature is enabled (true), disabled (false), or under automatic control (null)",
       "type": ["boolean", "null"],
       "default": null
     }
