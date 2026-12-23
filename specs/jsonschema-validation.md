@@ -903,7 +903,7 @@ to the document.
   - Rename `divisibleBy` to `multipleOf`.
   - `type` arrays can no longer have schemas; remove `any` as a possible value.
   - Rework the `format` section; make support optional.
-  - `format": remove attributes "phone", "style", "color"; rename "ip-address"
+  - `format`: remove attributes "phone", "style", "color"; rename "ip-address"
     to "ipv4"; add references for all attributes.
   - Provide algorithms to calculate schema(s) for array/object instances.
   - Add interoperability considerations.
