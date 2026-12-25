@@ -312,7 +312,7 @@ Omitting this keyword has the same behavior as an empty object.
 ### Foreword
 
 Structural validation alone may be insufficient to allow an application to
-correctly utilize certain values. The `format` annotation keyword is defined to
+correctly utilize certain values. The `format` keyword is defined to
 allow schema authors to convey semantic information for a fixed subset of values
 which are accurately described by authoritative resources, be they RFCs or other
 external specifications. Format values defined externally to this document
@@ -342,7 +342,7 @@ format value it doesn't support.
 from previous iterations of this specification. Previously, `format` was an
 annotation-only keyword by default and implementations that supported assertion
 were required to offer some configuration that allowed users to explicitly
-enable assertion. Assertion is now a requirement in order to meet user
+enable assertion. Assertion is now the default behavior in order to meet user
 expectations. See
 [json-schema-org/json-schema-spec #1520](https://github.com/json-schema-org/json-schema-spec/issues/1520)
 for more.
@@ -373,8 +373,8 @@ a registry of formats defined by other specifications and organizations. As of
 the publication of this document, the format registry can be found at
 <https://github.com/json-schema-org/json-schema-spec/blob/main/specs/registries/format.json>.
 
-Implementations SHOULD support the formats listed in this registry as if they
-were defined by this document.
+Implementations are encouraged to support the formats listed in this registry
+in the same way as formats defined by this document.
 
 #### Custom `format` Values
 
