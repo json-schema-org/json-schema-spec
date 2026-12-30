@@ -69,6 +69,7 @@ The validation result is equivalent to the following schema.
 ```jsonschema
 {
   "if": {
+    "type": "object",
     "properties": {
       "foo": { "const": "aaa" }
     },

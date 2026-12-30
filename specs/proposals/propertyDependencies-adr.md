@@ -41,6 +41,7 @@ schema.
 ```json
 {
   "if": {
+    "type": "object",
     "properties": {
       "foo": { "const": "aaa" }
     },
@@ -279,6 +280,7 @@ avoid it.
   "allOf": [
     {
       "if": {
+        "type": "object",
         "properties": {
           "foo": { "const": "aaa" }
         },
@@ -288,6 +290,7 @@ avoid it.
     },
     {
       "if": {
+        "type": "object",
         "properties": {
           "foo": { "const": "bbb" }
         },
