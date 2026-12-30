@@ -9,10 +9,12 @@ const defaultOptions = {
   skip: []
 };
 
+const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+
 const remarkTableOfContents = (options) => (tree, file) => {
   options = { ...defaultOptions, ...options };
-  options.skip.push(options.heading);
-  options.skip = new RegExp(`^(${options.skip.join("|")})$`, "u");
+  const skipPatterns = [...(options.skip ?? []), escapeRegExp(options.heading)];
+  const skipRegex = new RegExp(`^(${skipPatterns.join("|")})$`, "u");
 
   let insertTableOfContents;
 
@@ -25,9 +27,24 @@ const remarkTableOfContents = (options) => (tree, file) => {
     const headingText = nodeToString(headingNode);
 
     if (headingText === options.heading) {
+      const existingData = headingNode.data ?? {};
+      const existingHProperties = existingData.hProperties ?? {};
+      const existingClassName = existingHProperties.className;
+      const classNames = Array.isArray(existingClassName)
+        ? [...existingClassName]
+        : [];
+      if (typeof existingClassName === "string") {
+        classNames.push(...existingClassName.split(/\s+/u).filter(Boolean));
+      }
+      if (!classNames.includes("toc-heading")) {
+        classNames.push("toc-heading");
+      }
+
       headingNode.data = {
+        ...existingData,
         hProperties: {
-          className: ["toc-heading"]
+          ...existingHProperties,
+          className: classNames
         }
       };
       tableOfContents.data = {
@@ -45,7 +62,7 @@ const remarkTableOfContents = (options) => (tree, file) => {
       return;
     }
 
-    if (options.skip.test(headingText)) {
+    if (skipRegex.test(headingText)) {
       return;
     }
 
