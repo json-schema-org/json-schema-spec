@@ -1,6 +1,6 @@
 # JSON Schema Meta-Schema
 
-The *meta.json* file contains the meta-schema for the in-progress JSON Schema
+The *meta.schema.json* file contains the meta-schema for the in-progress JSON Schema
 specifications. You can find the latest published version on the [JSON Schema
 website](https://json-schema.org).
 
