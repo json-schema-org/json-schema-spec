@@ -334,7 +334,7 @@ flags means, for example, that matching is case-sensitive and that `^` and `$`
 match only at the beginning and end of the input.
 
 Implementations that don't have access to an ECMA-262 regular expression engine
-MAY use a different engine, but they MUST produce the same results an ECMA-262
+MAY use a different engine, but they MUST produce the same results as an ECMA-262
 engine would. Engines often differ in subtle ways even when they share syntax.
 For example, in many engines `$` also matches before a trailing newline, and `.`
 matches line terminators other than `\n` that ECMA-262 excludes. If an
