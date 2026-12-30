@@ -169,16 +169,17 @@ specification changes.
 
 The proposal will use the [Proposal
 Template](./specs/proposals/proposal-template.md) and be stored in this
-repository's `proposals` folder.
+repository's `specs/proposals` folder.
 
 Additionally, a draft ADR will be included using the file name of the proposal
 document with an `-adr` suffix: `{proposal-file-name}-adr.md`. This ADR will
 include additional information from the "Concept" discussion.
 
-Proposed keywords will be added to the appropriate vocabulary meta-schemas in:
+Proposed keywords will be added to the meta-schema in:
 
 - latest published release and
-- the `main` branch of this repository.
+- the `main` branch of this repository
+  ([`specs/meta/meta.schema.json`](./specs/meta/meta.schema.json)).
 
 The subschema for the proposed keyword will contain only a `$comment` keyword
 indicating that the feature is experimental and containing a link to the
@@ -240,9 +241,9 @@ next release.
 
 The draft ADR is completed, dated, and moved to the `adr` folder.
 
-The appropriate vocabulary meta-schema in the `main` branch is updated to
-include a subschema that validates the feature's syntax requirements. This will
-be made available with the next release.
+The [meta-schema](./specs/meta/meta.schema.json) in the `main` branch is
+updated to include a subschema that validates the feature's syntax
+requirements. This will be made available with the next release.
 
 Upon publication of the new release, the meta-schema for the lapsed release will
 have the keyword removed.
