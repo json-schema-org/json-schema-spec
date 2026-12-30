@@ -119,7 +119,7 @@ Descriptions of the xml2rfc, I-D documents, and RFC processes:
 
 - <https://xml2rfc.tools.ietf.org/authoring/draft-mrose-writing-rfcs.html>
 - <https://www.ietf.org/tao.html>
-- <https://www.ietf.org/ietf-ftp/1id-guidelines.html>
+- <https://authors.ietf.org/en/content-guidelines-overview>
 - <https://www.rfc-editor.org/rfc/rfc7322.txt>
 
 ## Test suites
