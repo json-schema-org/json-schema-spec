@@ -1,4 +1,4 @@
-# JSON Schema Proposal: <TODO>
+# JSON Schema Proposal: Vocabularies and the `$vocabulary` Keyword
 
 ## Abstract
 
