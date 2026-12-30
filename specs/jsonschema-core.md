@@ -2339,7 +2339,7 @@ purposes, and is not intended to propose a functional code generation keyword.
 {
   "allOf": [
     {
-      "classRelation": "is-a",
+      "x-classRelation": "is-a",
       "$ref": "classes/base.json"
     },
     {
@@ -2348,7 +2348,7 @@ purposes, and is not intended to propose a functional code generation keyword.
   ],
   "properties": {
     "foo": {
-      "classRelation": "has-a",
+      "x-classRelation": "has-a",
       "$ref": "classes/foo.json"
     },
     "date": {
