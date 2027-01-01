@@ -45,17 +45,19 @@ const rehypeLinkTransformer = () => (tree, vfile) => {
     }
 
     let resolved;
+    let targetPath;
     try {
       resolved = new URL(rawHref, baseUrl);
+
+      if (resolved.protocol !== "file:" || resolved.host !== "" || !resolved.pathname.endsWith(".md")) {
+        return;
+      }
+
+      targetPath = fileURLToPath(resolved);
     } catch {
       return;
     }
 
-    if (resolved.protocol !== "file:" || resolved.host !== "" || !resolved.pathname.endsWith(".md")) {
-      return;
-    }
-
-    const targetPath = fileURLToPath(resolved);
     if (!isBuiltMarkdownTarget(targetPath)) {
       return;
     }
