@@ -1,0 +1,32 @@
+{
+  "$schema": "../test-suite.schema.json",
+
+  "description": "Tests for the properties keyword",
+  "tests": [
+    {
+      "description": "Invalid subschema",
+      "schema": {
+        "$schema": "https://json-schema.org/v1",
+        "properties": {
+          "foo": {
+            "type": "invalid"
+          }
+        }
+      },
+      "valid": false
+    },
+    {
+      "description": "Boolean and object subschemas",
+      "schema": {
+        "$schema": "https://json-schema.org/v1",
+        "properties": {
+          "foo": false,
+          "bar": {
+            "type": "string"
+          }
+        }
+      },
+      "valid": true
+    }
+  ]
+}

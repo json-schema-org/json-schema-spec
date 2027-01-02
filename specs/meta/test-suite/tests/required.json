@@ -1,0 +1,29 @@
+{
+  "$schema": "../test-suite.schema.json",
+
+  "description": "Tests for the required keyword",
+  "tests": [
+    {
+      "description": "Unique property names",
+      "schema": {
+        "$schema": "https://json-schema.org/v1",
+        "required": [
+          "a",
+          "b"
+        ]
+      },
+      "valid": true
+    },
+    {
+      "description": "Duplicate property names",
+      "schema": {
+        "$schema": "https://json-schema.org/v1",
+        "required": [
+          "a",
+          "a"
+        ]
+      },
+      "valid": false
+    }
+  ]
+}
