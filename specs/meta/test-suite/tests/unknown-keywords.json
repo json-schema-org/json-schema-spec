@@ -1,0 +1,26 @@
+{
+  "$schema": "../test-suite.schema.json",
+
+  "description": "Tests for unknown keywords",
+  "tests": [
+    {
+      "description": "Unknown keyword",
+      "schema": {
+        "$schema": "https://json-schema.org/v1",
+        "unrecognizedKeyword": true
+      },
+      "valid": false
+    },
+    {
+      "description": "Implicit annotation",
+      "schema": {
+        "$schema": "https://json-schema.org/v1",
+        "x-note": {
+          "type": "invalid",
+          "unrecognizedKeyword": true
+        }
+      },
+      "valid": true
+    }
+  ]
+}
